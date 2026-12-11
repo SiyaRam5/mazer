@@ -26,7 +26,7 @@
                                 </div>
                                 <div class="col-md-8 col-lg-12 col-xl-12 col-xxl-7">
                                     <h6 class="text-muted font-semibold">Profile Views</h6>
-                                    <h6 class="font-extrabold mb-0">112.000</h6>
+                                    <h6 class="font-extrabold mb-0" id="stat-profileViews">--</h6>
                                 </div>
                             </div> 
                         </div>
@@ -43,7 +43,7 @@
                                 </div>
                                 <div class="col-md-8 col-lg-12 col-xl-12 col-xxl-7">
                                     <h6 class="text-muted font-semibold">Followers</h6>
-                                    <h6 class="font-extrabold mb-0">183.000</h6>
+                                    <h6 class="font-extrabold mb-0" id="stat-followers">--</h6>
                                 </div>
                             </div>
                         </div>
@@ -60,7 +60,7 @@
                                 </div>
                                 <div class="col-md-8 col-lg-12 col-xl-12 col-xxl-7">
                                     <h6 class="text-muted font-semibold">Following</h6>
-                                    <h6 class="font-extrabold mb-0">80.000</h6>
+                                    <h6 class="font-extrabold mb-0" id="stat-following">--</h6>
                                 </div>
                             </div>
                         </div>
@@ -77,7 +77,7 @@
                                 </div>
                                 <div class="col-md-8 col-lg-12 col-xl-12 col-xxl-7">
                                     <h6 class="text-muted font-semibold">Saved Post</h6>
-                                    <h6 class="font-extrabold mb-0">112</h6>
+                                    <h6 class="font-extrabold mb-0" id="stat-savedPosts">--</h6>
                                 </div>
                             </div>
                         </div>
@@ -115,7 +115,7 @@
                                     </div>
                                 </div>
                                 <div class="col-5">
-                                    <h5 class="mb-0 text-end">862</h5>
+                                    <h5 class="mb-0 text-end" id="total-europe">--</h5>
                                 </div>
                                 <div class="col-12">
                                     <div id="chart-europe"></div>
@@ -133,7 +133,7 @@
                                     </div>
                                 </div>
                                 <div class="col-5">
-                                    <h5 class="mb-0 text-end">375</h5>
+                                    <h5 class="mb-0 text-end" id="total-america">--</h5>
                                 </div>
                                 <div class="col-12">
                                     <div id="chart-america"></div>
@@ -151,7 +151,7 @@
                                     </div>
                                 </div>
                                 <div class="col-5">
-                                    <h5 class="mb-0 text-end">625</h5>
+                                    <h5 class="mb-0 text-end" id="total-india">--</h5>
                                 </div>
                                 <div class="col-12">
                                     <div id="chart-india"></div>
@@ -169,7 +169,7 @@
                                     </div>
                                 </div>
                                 <div class="col-5">
-                                    <h5 class="mb-0 text-end">1025</h5>
+                                    <h5 class="mb-0 text-end" id="total-indonesia">--</h5>
                                 </div>
                                 <div class="col-12">
                                     <div id="chart-indonesia"></div>
@@ -181,7 +181,7 @@
                 <div class="col-12 col-xl-8">
                     <div class="card">
                         <div class="card-header">
-                            <h4>Latest Comments</h4>
+                            <h4>Team Members</h4>
                         </div>
                         <div class="card-body">
                             <div class="table-responsive">
@@ -189,64 +189,13 @@
                                     <thead>
                                         <tr>
                                             <th>Name</th>
-                                            <th>Comment</th>
+                                            <th>Email</th>
+                                            <th>Role</th>
                                         </tr>
                                     </thead>
-                                    <tbody>
-                                        <tr>
-                                            <td class="col-3">
-                                                <div class="d-flex align-items-center">
-                                                    <div class="avatar avatar-md">
-                                                        <img src="assets/static/images/faces/5.jpg">
-                                                    </div>
-                                                    <p class="font-bold ms-3 mb-0">Si Cantik</p>
-                                                </div>
-                                            </td>
-                                            <td class="col-auto">
-                                                <p class=" mb-0">Congratulations on your graduation!</p>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td class="col-3">
-                                                <div class="d-flex align-items-center">
-                                                    <div class="avatar avatar-md">
-                                                        <img src="assets/static/images/faces/2.jpg">
-                                                    </div>
-                                                    <p class="font-bold ms-3 mb-0">Si Ganteng</p>
-                                                </div>
-                                            </td>
-                                            <td class="col-auto">
-                                                <p class=" mb-0">Wow amazing design! Can you make another tutorial for
-                                                    this design?</p>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td class="col-3">
-                                                <div class="d-flex align-items-center">
-                                                    <div class="avatar avatar-md">
-                                                        <img src="assets/static/images/faces/8.jpg">
-                                                    </div>
-                                                    <p class="font-bold ms-3 mb-0">Singh Eknoor</p>
-                                                </div>
-                                            </td>
-                                            <td class="col-auto">
-                                                <p class=" mb-0">What a stunning design! You are so talented and creative!</p>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td class="col-3">
-                                                <div class="d-flex align-items-center">
-                                                    <div class="avatar avatar-md">
-                                                        <img src="assets/static/images/faces/3.jpg">
-                                                    </div>
-                                                    <p class="font-bold ms-3 mb-0">Rani Jhadav</p>
-                                                </div>
-                                            </td>
-                                            <td class="col-auto">
-                                                <p class=" mb-0">I love your design! It’s so beautiful and unique! How did you learn to do this?</p>
-                                            </td>
-                                        </tr>
-                                    </tbody>
+<tbody id="users-body">
+    <tr><td colspan="3" class="text-center text-muted">Loading users...</td></tr>
+</tbody>
                                 </table>
                             </div>
                         </div>
@@ -315,10 +264,51 @@
             </div>
         </div>
     </section>
+        <section class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <h4 class="mb-0">Recent Orders</h4>
+                    <div class="d-flex gap-2">
+                        <input type="search" id="orders-search" class="form-control" placeholder="Search orders..." aria-label="Search orders">
+                        <button id="orders-export" class="btn btn-outline-primary text-nowrap" type="button">
+                            <i class="bi bi-download"></i> Export CSV
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover" id="orders-table">
+                            <thead>
+                                <tr>
+                                    <th data-sort="id" role="button">Order ID</th>
+                                    <th data-sort="customer" role="button">Customer</th>
+                                    <th data-sort="date" role="button">Date</th>
+                                    <th data-sort="amount" role="button">Amount</th>
+                                    <th data-sort="status" role="button">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="orders-body">
+                                <tr><td colspan="5" class="text-center text-muted">Loading orders...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                        <small class="text-muted" id="orders-info"></small>
+                        <nav aria-label="Orders pagination">
+                            <ul class="pagination mb-0" id="orders-pagination"></ul>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 </div>
 {% endblock %}
 {% block js %}
 <!-- Need: Apexcharts -->
-<script src="assets/extensions/apexcharts/apexcharts.min.js"></script>
+<script src="assets/static/vendor/apexcharts.min.js"></script>
 <script src="assets/static/js/pages/dashboard.js"></script>
+<script src="assets/static/js/pages/orders.js"></script>
+<script src="assets/static/js/pages/users.js"></script>
 {% endblock %}
