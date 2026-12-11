@@ -1,136 +1,104 @@
-<h1 align="center">Mazer Dashboard</h1>
+# Insight Dashboard (customized Mazer)
 
-![Mazer Screenshot](https://user-images.githubusercontent.com/45036724/167523601-9d20fb17-1989-488f-b619-cb53c0db8898.png)
+A customized version of [Mazer](https://github.com/zuramai/mazer) (Bootstrap 5 admin template, MIT license) for the Front-End Skill Assessment. The dashboard is data-driven: its stat cards, charts, tables and team list are all rendered from a JSON file instead of hardcoded HTML.
 
-<p align="center">Mazer is an Admin Dashboard Template that can help you develop faster. Made with Bootstrap 5. No jQuery dependency.</p>
-<div align="center">
+---
 
-[![All Contributors](https://img.shields.io/github/contributors/zuramai/mazer)](https://github.com/zuramai/mazer/graphs/contributors)
-![GitHub last commit](https://img.shields.io/github/last-commit/zuramai/mazer.svg)
-![GitHub code size in bytes](https://img.shields.io/github/languages/code-size/zuramai/mazer)
-[![License](https://img.shields.io/github/license/zuramai/mazer.svg)](LICENSE)
+## Note on the submission timeline
 
-</div>
+> The assignment message was posted on the placement blog at **12:10 AM**, with a submission deadline of **9:00 AM**. That is under nine hours, and the whole window falls in normal sleeping hours. For a task that involves forking an existing codebase, customizing the UI, binding it to data, committing cleanly and documenting everything, this is a very unusual timeframe, whether it was set by the placement cell or by the assessment itself. I am noting it here so that the scope below is read in that context.
 
-<p align="center">
-	<a href="http://zuramai.github.io/mazer/demo">Demo Page</a>&nbsp;&nbsp;&nbsp;
-	<a href="http://zuramai.github.io/mazer/docs">Documentation Page</a>&nbsp;&nbsp;&nbsp;
-	<a href="https://github.com/zuramai/mazer/blob/main/README_INDONESIAN.md">Indonesian README</a>&nbsp;&nbsp;&nbsp;
-</p>
+---
 
+## What I did
 
-## Installation
+Everything below is committed to this repository with small, descriptive commits.
 
-### Using a ready-made built (recommended)
+### 1. Setup
+- Forked `zuramai/mazer`, cloned it and got the Vite dev server running.
+- Worked around Windows install issues (Vite peer-dependency conflict, missing `@esbuild/win32-x64`).
 
-Download the latest release from the [releases page](https://github.com/zuramai/mazer/releases "releases page").
-Open the index HTML file and explore the source code.
+### 2. Data layer: `data.json`
+- Added `src/assets/static/data/data.json` containing `stats`, `profileVisits`, `visitors`, `regions` (with a `total` and `series` per region), `orders` and `users`.
+- All dashboard values come from this file. Changing a number in it changes the dashboard.
 
-### Building yourself
+### 3. Data binding: `dashboard.js`
+- Rewrote `src/assets/static/js/pages/dashboard.js` so it fetches `data.json` and renders:
+  - the four stat cards
+  - the Profile Visit bar chart
+  - the Visitors donut chart
+  - the four regional area charts and their totals
+- Added a visible error message if the data fails to load.
+- Added element ids to `src/index.html` (`stat-*`, `total-*`) so values are filled in by JavaScript.
 
-1. Clone the repository 
-```sh
-git clone https://github.com/zuramai/mazer
-```
+### 4. New component: Recent Orders table (`orders.js`)
+- Search across all columns
+- Click-to-sort columns (ascending/descending, with `aria-sort`)
+- Pagination (5 rows per page)
+- Export of the currently filtered and sorted rows to CSV
+- Colored status badges (Paid, Pending, Cancelled)
+- Error state if the data cannot be loaded
 
-2. Install dependencies
-```sh
-yarn install
-# OR
-npm install
-```
+### 5. New component: Team Members card (`users.js`)
+- Replaced the hardcoded "Latest Comments" card with a table built from the `users` array.
 
-3. Run it locally
-```sh
+### 6. Layout and branding
+- Cut the sidebar from 40+ demo links down to Dashboard, Orders, Team and Source Code (`src/sidebar-items.json`), with anchor links to the new sections.
+- Replaced the logo with an "Insight" brand mark in `src/layouts/sidebar.html` and changed the page title in `vite.config.js`.
+- Fixed the bar chart color.
+
+### Not finished
+- Theme color change and footer text
+- Loading skeletons (currently plain "Loading..." text)
+- Full dark-mode persistence check and a full responsive review on all breakpoints
+- Optional extras from my plan: Express API with Redis cache, AI Insights card, Docker setup, deployment
+
+---
+
+## Setup
+
+Requirements: Node.js 18 or newer, Git.
+
+```bash
+git clone https://github.com/SiyaRam5/mazer.git
+cd mazer
+npm install --legacy-peer-deps
 npm run dev
 ```
 
-4. Open `http://localhost:5173` in your browser
+Then open http://localhost:5173.
 
-### Building with Docker
+On Windows, if the install fails with a missing esbuild package, run:
 
-- Clone the repository `git clone https://github.com/zuramai/mazer`
-- Make sure you have Docker installed and run:
-    - `docker build -t mazer-frontend .`
-    - `docker run -it -d -p 5173:80 --name mazer mazer-frontend`
-    - Open `http://localhost:5173`
-### Using CDN 
-Simple example using CDN from [jsdelivr.net](https://www.jsdelivr.com/).
-
-```html
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard - Mazer Admin Dashboard</title>
-
-    <link rel="shortcut icon" href="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/compiled/svg/favicon.svg" type="image/x-icon">
-
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/compiled/css/app.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/compiled/css/app-dark.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/compiled/css/iconly.css">
-</head>
-
-<body>
-    <script src="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/static/js/initTheme.js"></script>
-    <!-- Start content here -->
-
-    <!-- End content -->
-    <script src="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/static/js/components/dark.js"></script>
-    <script src="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/extensions/perfect-scrollbar/perfect-scrollbar.min.js"></script>
-
-    <script src="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/compiled/js/app.js"></script>
-
-    <!-- Need: Apexcharts -->
-    <script src="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/extensions/apexcharts/apexcharts.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/static/js/pages/dashboard.js"></script>
-</body>
-
-</html>
+```bash
+npm install @esbuild/win32-x64 --no-save --legacy-peer-deps
 ```
 
-#### CDN Prefix
+## How the data flow works
 
-You can use the url with a prefix like this:
-```
-https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo
-```
+1. `src/assets/static/data/data.json` is the single source of data.
+2. `dashboard.js`, `orders.js` and `users.js` each `fetch()` it and render into the page.
+3. Rendering uses `textContent` and DOM methods, never `innerHTML`, so values from the JSON cannot inject markup.
+4. To use a real API later, change the URL constants at the top of each script. The JSON shape stays the same.
 
-A simple example:
-```
-https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/compiled/css/app.css
-```
+## Files added or changed
 
-## Community Mazer-based open sources
+| File | Change |
+|---|---|
+| `src/assets/static/data/data.json` | New: all dashboard data |
+| `src/assets/static/js/pages/dashboard.js` | Rewritten to render stats and charts from JSON |
+| `src/assets/static/js/pages/orders.js` | New: orders table logic |
+| `src/assets/static/js/pages/users.js` | New: team members table |
+| `src/assets/static/vendor/` | `apexcharts.min.js` and `perfect-scrollbar.min.js`, copied from `node_modules` |
+| `src/index.html` | Element ids, orders section, team members card, script tags |
+| `src/layouts/master.html` | Script path for Perfect Scrollbar |
+| `src/layouts/sidebar.html` | Brand mark |
+| `src/sidebar-items.json` | Simplified navigation |
+| `vite.config.js` | Page title |
 
-- [CodeIgniter 4](https://github.com/irsyadulibad/mazer-codeigniter) by [@irsyadulibad](https://github.com/irsyadulibad)
-- [Laravel Mazer Starter](https://github.com/billalxcode/laravel-mazer-starter) by [@billalxcode](https://github.com/billalxcode)
-- [Nuxt](https://github.com/fzn0x/mazer-nuxt) by [@fzn0x](https://github.com/fzn0x)
-- [React JS Component Library](https://github.com/fachryansyah/react-mazer-ui) by [@fachryansyah](https://github.com/fachryansyah/)
-- [Adonisjs 5](https://github.com/afman42/mazer-adonisjs) by [@afman42](https://github.com/afman42/)
-- [Django](https://github.com/bimbims125/mazer-django) by [@bimbims125](https://github.com/bimbims125/)
-- [Flask](https://github.com/antheiz/mazer-flask) by [@antheiz](https://github.com/antheiz/)
-- [Symfony 6.3 (Mazer 2.1.0)](https://github.com/TheoD02/mazer-symfony-6.3/tree/mazer-2.1.0) by [@theod02](ttps://github.com/TheoD02)
-- [Spring-Thymeleaf](https://github.com/deyhay-enterprise/spring-project-mazer-template) by [@hi-rullah](https://github.com/hi-rullah)
-- [Ruby on Rails](https://github.com/noesya/mazer-rails) by [@noesya](https://github.com/noesya)
-- [Yii2](https://github.com/anovsiradj/yii2-theme-mazer) by [@anovsiradj](https://github.com/anovsiradj)
-- [Next JS](https://github.com/dipras/next-mazer) by [@dipras](https://github.com/dipras)
-- Did you make in another framework or tools? Open up Pull Requests and put yours here! 😃
+### Why the `vendor` folder exists
+In my environment the dev server did not serve ApexCharts and Perfect Scrollbar from `/assets/extensions/`, so charts failed to load. Copying the two library files into `src/assets/static/vendor/` (a folder the static-copy plugin already serves) fixed it without changing the build configuration.
 
-## Contributing
+## Credits
 
-Please follow [Contributing Guide](./CONTRIBUTING.md) before contributing.
-
-## License
-
-Mazer is under [MIT License](./LICENSE).
-
-## Author
-
-Mazer is created by <a href="https://saugi.me">Saugi</a>.
-
-## Sponsors
-
-![zuramai's sponsors](https://raw.githubusercontent.com/zuramai/static/main/sponsors.svg)
+Based on [Mazer](https://github.com/zuramai/mazer) by Saugi, released under the MIT License.
