@@ -1,167 +1,92 @@
-var optionsProfileVisit = {
-  annotations: {
-    position: "back",
-  },
-  dataLabels: {
-    enabled: false,
-  },
-  chart: {
-    type: "bar",
-    height: 300,
-  },
-  fill: {
-    opacity: 1,
-  },
-  plotOptions: {},
-  series: [
-    {
-      name: "sales",
-      data: [9, 20, 30, 20, 10, 20, 30, 20, 10, 20, 30, 20],
-    },
-  ],
-  colors: "#435ebe",
-  xaxis: {
-    categories: [
-      "Jan",
-      "Feb",
-      "Mar",
-      "Apr",
-      "May",
-      "Jun",
-      "Jul",
-      "Aug",
-      "Sep",
-      "Oct",
-      "Nov",
-      "Dec",
-    ],
-  },
+const DATA_URL = "assets/static/data/data.json"
+
+async function loadData() {
+  const res = await fetch(DATA_URL)
+  if (!res.ok) throw new Error(`Failed to load data (HTTP ${res.status})`)
+  return res.json()
 }
-let optionsVisitorsProfile = {
-  series: [70, 30],
-  labels: ["Male", "Female"],
-  colors: ["#435ebe", "#55c6e8"],
-  chart: {
-    type: "donut",
-    width: "100%",
-    height: "350px",
-  },
-  legend: {
-    position: "bottom",
-  },
-  plotOptions: {
-    pie: {
-      donut: {
-        size: "30%",
+
+function renderStats(stats) {
+  stats.forEach((s) => {
+    const el = document.getElementById(`stat-${s.id}`)
+    if (el) el.textContent = s.value.toLocaleString("en-US")
+  })
+}
+
+function renderProfileVisits({ categories, series }) {
+  new ApexCharts(document.querySelector("#chart-profile-visit"), {
+    annotations: { position: "back" },
+    dataLabels: { enabled: false },
+    chart: { type: "bar", height: 300 },
+    fill: { opacity: 1 },
+    series,
+    colors: "#435ebe",
+    xaxis: { categories },
+  }).render()
+}
+
+function renderVisitors({ labels, series }) {
+  new ApexCharts(document.getElementById("chart-visitors-profile"), {
+    series,
+    labels,
+    colors: ["#435ebe", "#55c6e8"],
+    chart: { type: "donut", width: "100%", height: "350px" },
+    legend: { position: "bottom" },
+    plotOptions: { pie: { donut: { size: "30%" } } },
+  }).render()
+}
+
+const REGION_COLORS = {
+  europe: "#5350e9",
+  america: "#008b75",
+  india: "#ffc434",
+  indonesia: "#dc3545",
+}
+
+function renderRegions(regions, categories) {
+  Object.entries(regions).forEach(([key, region]) => {
+    const totalEl = document.getElementById(`total-${key}`)
+    if (totalEl) totalEl.textContent = region.total.toLocaleString("en-US")
+
+    new ApexCharts(document.querySelector(`#chart-${key}`), {
+      series: [{ name: key, data: region.series }],
+      chart: { height: 80, type: "area", toolbar: { show: false } },
+      colors: [REGION_COLORS[key]],
+      stroke: { width: 2 },
+      grid: { show: false },
+      dataLabels: { enabled: false },
+      xaxis: {
+        type: "category",
+        categories,
+        axisBorder: { show: false },
+        axisTicks: { show: false },
+        labels: { show: false },
       },
-    },
-  },
+      yaxis: { labels: { show: false } },
+    }).render()
+  })
 }
 
-var optionsEurope = {
-  series: [
-    {
-      name: "series1",
-      data: [310, 800, 600, 430, 540, 340, 605, 805, 430, 540, 340, 605],
-    },
-  ],
-  chart: {
-    height: 80,
-    type: "area",
-    toolbar: {
-      show: false,
-    },
-  },
-  colors: ["#5350e9"],
-  stroke: {
-    width: 2,
-  },
-  grid: {
-    show: false,
-  },
-  dataLabels: {
-    enabled: false,
-  },
-  xaxis: {
-    type: "datetime",
-    categories: [
-      "2018-09-19T00:00:00.000Z",
-      "2018-09-19T01:30:00.000Z",
-      "2018-09-19T02:30:00.000Z",
-      "2018-09-19T03:30:00.000Z",
-      "2018-09-19T04:30:00.000Z",
-      "2018-09-19T05:30:00.000Z",
-      "2018-09-19T06:30:00.000Z",
-      "2018-09-19T07:30:00.000Z",
-      "2018-09-19T08:30:00.000Z",
-      "2018-09-19T09:30:00.000Z",
-      "2018-09-19T10:30:00.000Z",
-      "2018-09-19T11:30:00.000Z",
-    ],
-    axisBorder: {
-      show: false,
-    },
-    axisTicks: {
-      show: false,
-    },
-    labels: {
-      show: false,
-    },
-  },
-  show: false,
-  yaxis: {
-    labels: {
-      show: false,
-    },
-  },
-  tooltip: {
-    x: {
-      format: "dd/MM/yy HH:mm",
-    },
-  },
+function showError(message) {
+  const heading = document.querySelector(".page-heading")
+  if (!heading) return
+  const alert = document.createElement("div")
+  alert.className = "alert alert-danger mt-3"
+  alert.textContent = message
+  heading.appendChild(alert)
 }
 
-let optionsAmerica = {
-  ...optionsEurope,
-  colors: ["#008b75"],
-}
-let optionsIndia = {
-  ...optionsEurope,
-  colors: ["#ffc434"],
-}
-let optionsIndonesia = {
-  ...optionsEurope,
-  colors: ["#dc3545"],
+async function initDashboard() {
+  try {
+    const data = await loadData()
+    renderStats(data.stats)
+    renderProfileVisits(data.profileVisits)
+    renderVisitors(data.visitors)
+    renderRegions(data.regions, data.profileVisits.categories)
+  } catch (err) {
+    console.error(err)
+    showError("Could not load dashboard data. Please try again later.")
+  }
 }
 
-var chartProfileVisit = new ApexCharts(
-  document.querySelector("#chart-profile-visit"),
-  optionsProfileVisit
-)
-var chartVisitorsProfile = new ApexCharts(
-  document.getElementById("chart-visitors-profile"),
-  optionsVisitorsProfile
-)
-var chartEurope = new ApexCharts(
-  document.querySelector("#chart-europe"),
-  optionsEurope
-)
-var chartAmerica = new ApexCharts(
-  document.querySelector("#chart-america"),
-  optionsAmerica
-)
-var chartIndia = new ApexCharts(
-  document.querySelector("#chart-india"),
-  optionsIndia
-)
-var chartIndonesia = new ApexCharts(
-  document.querySelector("#chart-indonesia"),
-  optionsIndonesia
-)
-
-chartIndonesia.render()
-chartAmerica.render()
-chartIndia.render()
-chartEurope.render()
-chartProfileVisit.render()
-chartVisitorsProfile.render()
+initDashboard()
