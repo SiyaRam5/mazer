@@ -20,7 +20,7 @@ function renderProfileVisits({ categories, series }) {
     chart: { type: "bar", height: 300 },
     fill: { opacity: 1 },
     series,
-    colors: "#435ebe",
+    colors: ["#435ebe"],
     xaxis: { categories },
   }).render()
 }
